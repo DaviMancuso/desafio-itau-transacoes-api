@@ -1,6 +1,5 @@
 package teste.itau.dev.dto.request;
 
-import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.PastOrPresent;
 import jakarta.validation.constraints.PositiveOrZero;
@@ -10,6 +9,6 @@ import java.time.OffsetDateTime;
 
 public record TransactionRequest(
         @NotNull @PositiveOrZero BigDecimal valor,
-        @NotNull @PastOrPresent OffsetDateTime dataHora
+        @NotNull OffsetDateTime dataHora
 
 ) {}
