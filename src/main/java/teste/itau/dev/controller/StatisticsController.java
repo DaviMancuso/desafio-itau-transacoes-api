@@ -6,16 +6,16 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 import teste.itau.dev.dto.response.StatisticsResponse;
-import teste.itau.dev.service.StatiticsService;
+import teste.itau.dev.service.StatisticsService;
 
 @RestController
 @RequestMapping("/estatistica")
 @RequiredArgsConstructor
-public class StatiticsController {
-    private final StatiticsService statiticsService;
+public class StatisticsController {
+    private final StatisticsService statisticsService;
 
     @GetMapping
     public ResponseEntity<StatisticsResponse> estatisticas() {
-        return ResponseEntity.ok(statiticsService.calcular());
+        return ResponseEntity.ok(statisticsService.calcular());
     }
 }

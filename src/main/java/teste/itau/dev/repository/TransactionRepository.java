@@ -11,7 +11,7 @@ import java.util.concurrent.ConcurrentLinkedQueue;
 
 @Repository
 public class TransactionRepository {
-    Queue<TransactionEntity> transactions = new ConcurrentLinkedQueue<>();
+    private final Queue<TransactionEntity> transactions = new ConcurrentLinkedQueue<>();
 
     //Salvar Transações
     public void salvarDados(TransactionEntity transactionEntity) {
@@ -24,7 +24,7 @@ public class TransactionRepository {
     }
 
     //Devolver as transações dentro dos 60 segundos
-    public List<TransactionEntity> FindSince(OffsetDateTime dateTime) {
+    public List<TransactionEntity> findSince(OffsetDateTime dateTime) {
         return transactions.stream()
                 .filter(t -> !t.getDateTime().isBefore(dateTime))
                 .toList();
